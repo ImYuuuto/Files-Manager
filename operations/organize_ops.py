@@ -13,17 +13,17 @@ def organize_files():
             if os.path.isfile(full_path):
                 ext = file.split(".")[-1]
 
-                folder = file.path.join(path, ext)
+                folder = os.path.join(path, ext)
 
                 if not os.path.exists(folder):
                     os.mkdir(folder)
 
                 shutil.move(full_path, os.path.join(folder, file))
-                
+
         print("Files organized with success.")
     except PermissionError:
         print("Permission denied.")
     except Exception as e:
-        print(f"Failed to delete the file : {e}")
+        print(f"Failed to organize the file : {e}")
 
     

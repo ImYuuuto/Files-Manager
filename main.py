@@ -12,7 +12,8 @@ def main():
         print("2. Create file")
         print("3. Delete file")
         print("4. Rename file")
-        print("5. Exit")
+        print("5. Organize a folder")
+        print("6. Exit")
 
         choice = input("Choose an option: ")
 
@@ -26,6 +27,8 @@ def main():
             case "4":
                 rename_file()
             case "5":
+                organize_files()
+            case "6":
                 print("Goodbye!")
                 break
             case _:
