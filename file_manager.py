@@ -1,6 +1,6 @@
 import os 
 
-def list_files():
+def directory_validation():
     path = input("Enter the folder path: ").strip()
     if not path:
         print("No path has been entered")
@@ -9,6 +9,13 @@ def list_files():
 
     if not os.path.isdir(path):
         print("the path entered not for a directory")
+        return None
+    
+    return path
+    
+def list_files():
+    path = directory_validation()
+    if not path:
         return
 
     files = os.listdir(path)
@@ -18,14 +25,8 @@ def list_files():
         print(file)
 
 def create_file():
-    path = input("Enter the folder path where is should be put: ").strip()
+    path = directory_validation()
     if not path:
-        print("No path has been entered")
-        return
-    path = os.path.normpath(path)
-
-    if not os.path.isdir(path):
-        print("the path entered not for a directory")
         return
 
     name = input("Enter file name to be created: ").strip()
@@ -50,14 +51,8 @@ def create_file():
         
 
 def delete_file():
-    path = input("Enter the folder path:").strip()
+    path = directory_validation()
     if not path:
-        print("No path has been entered")
-        return
-    path = os.path.normpath(path)
-
-    if not os.path.isdir(path):
-        print("the path entered not for a directory")
         return
     
     name = input("Enter file name: ").strip()
@@ -84,14 +79,8 @@ def delete_file():
         print(f"Failed to delete the file : {e}")
 
 def rename_file():
-    path = input("Enter the folder path:").strip()
+    path = directory_validation()
     if not path:
-        print("No path has been entered")
-        return
-    path = os.path.normpath(path)
-
-    if not os.path.isdir(path):
-        print("the path entered not for a directory")
         return
     
     old_name = input("Enter the existing file name: ").strip()
